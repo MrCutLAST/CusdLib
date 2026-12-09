@@ -4564,6 +4564,111 @@ if not __antiHubChunk then error("Anti Hub UI compile failed: " .. tostring(__an
 local AntiHubNative = __antiHubChunk()
 if type(AntiHubNative) ~= "table" then error("Anti Hub UI library failed to initialize") end
 __ANTI_HUB_UI_SOURCE, __antiHubChunk = nil, nil
+-- Dedicated Anti Hub floating toggle: separate from the embedded legacy button.
+local AntiHubFloatingToggleGui
+local function setAntiHubFloatingToggleEnabled(enabled)
+    if AntiHubFloatingToggleGui then
+        AntiHubFloatingToggleGui.Enabled = enabled == true
+    end
+    if type(AntiHubNative.SetFloatingToggleEnabled) == "function" then
+        pcall(AntiHubNative.SetFloatingToggleEnabled, false)
+    end
+end
+
+do
+    local guiParent = game:GetService("CoreGui")
+    pcall(function()
+        if type(gethui) == "function" then
+            local hiddenGui = gethui()
+            if hiddenGui then guiParent = hiddenGui end
+        end
+    end)
+    pcall(function()
+        local old = guiParent:FindFirstChild("Anti Hub Floating Toggle")
+        if old then old:Destroy() end
+    end)
+    pcall(function()
+        local oldLegacy = game:GetService("CoreGui"):FindFirstChild("Anti Hub Btn")
+        if oldLegacy then oldLegacy.Enabled = false end
+    end)
+
+    local floatingGui = Instance.new("ScreenGui")
+    floatingGui.Name = "Anti Hub Floating Toggle"
+    floatingGui.ResetOnSpawn = false
+    floatingGui.IgnoreGuiInset = true
+    floatingGui.DisplayOrder = 10000
+    floatingGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+
+    local floatingButton = Instance.new("TextButton")
+    floatingButton.Name = "AntiHubToggle"
+    floatingButton.Size = UDim2.fromOffset(48, 48)
+    floatingButton.Position = UDim2.new(0, 16, 1, -82)
+    floatingButton.AnchorPoint = Vector2.new(0, 0)
+    floatingButton.BackgroundColor3 = Color3.fromRGB(220, 35, 45)
+    floatingButton.BorderSizePixel = 0
+    floatingButton.AutoButtonColor = false
+    floatingButton.Font = Enum.Font.Gotham
+    floatingButton.Text = "A"
+    floatingButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+    floatingButton.TextSize = 25
+    floatingButton.TextXAlignment = Enum.TextXAlignment.Center
+    floatingButton.TextYAlignment = Enum.TextYAlignment.Center
+    floatingButton.ZIndex = 100
+    floatingButton.Parent = floatingGui
+
+    local floatingCorner = Instance.new("UICorner")
+    floatingCorner.CornerRadius = UDim.new(1, 0)
+    floatingCorner.Parent = floatingButton
+    local floatingStroke = Instance.new("UIStroke")
+    floatingStroke.Color = Color3.fromRGB(255, 255, 255)
+    floatingStroke.Transparency = 0.72
+    floatingStroke.Thickness = 1
+    floatingStroke.Parent = floatingButton
+
+    local UIS = game:GetService("UserInputService")
+    local dragging, moved, suppressClick = false, false, false
+    local dragOrigin, buttonOrigin
+    floatingButton.InputBegan:Connect(function(input)
+        if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
+            dragging = true
+            moved = false
+            dragOrigin = input.Position
+            buttonOrigin = floatingButton.Position
+        end
+    end)
+    UIS.InputChanged:Connect(function(input)
+        if not dragging then return end
+        if input.UserInputType ~= Enum.UserInputType.MouseMovement and input.UserInputType ~= Enum.UserInputType.Touch then return end
+        local delta = input.Position - dragOrigin
+        if math.abs(delta.X) > 5 or math.abs(delta.Y) > 5 then moved = true end
+        if moved then
+            local camera = workspace.CurrentCamera
+            local viewport = camera and camera.ViewportSize or Vector2.new(1280, 720)
+            local x = math.clamp(buttonOrigin.X.Offset + delta.X, 0, math.max(0, viewport.X - floatingButton.AbsoluteSize.X))
+            local y = math.clamp(buttonOrigin.Y.Offset + delta.Y, 0, math.max(0, viewport.Y - floatingButton.AbsoluteSize.Y))
+            floatingButton.Position = UDim2.fromOffset(x, y)
+        end
+    end)
+    UIS.InputEnded:Connect(function(input)
+        if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
+            if moved then
+                suppressClick = true
+                task.delay(0.2, function() suppressClick = false end)
+            end
+            dragging = false
+        end
+    end)
+    floatingButton.Activated:Connect(function()
+        if suppressClick or moved then return end
+        if type(AntiHubNative.ToggleUI) == "function" then
+            local ok, err = pcall(AntiHubNative.ToggleUI)
+            if not ok then warn("[Anti Hub] Floating toggle failed: " .. tostring(err)) end
+        end
+    end)
+    floatingGui.Parent = guiParent
+    AntiHubFloatingToggleGui = floatingGui
+end
+
 
 local UIEnv = (type(getgenv) == "function" and getgenv()) or _G
 UIEnv.UIToggled = false
@@ -14291,7 +14396,7 @@ do
             Callback = function(value)
                 if value then
                     toggleKhfreshUI(false)
-                    if type(AntiHubNative.SetFloatingToggleEnabled) == "function" then pcall(AntiHubNative.SetFloatingToggleEnabled, false) end
+                    setAntiHubFloatingToggleEnabled(false)
                     KhfreshLib:Notify({
                         Title = "Stealth Mode",
                         Message = "Đã giấu UI! Nhấn RightAlt/RightControl/Insert để mở lại.",
@@ -14299,7 +14404,7 @@ do
                     })
                 else
                     toggleKhfreshUI(true)
-                    if type(AntiHubNative.SetFloatingToggleEnabled) == "function" then pcall(AntiHubNative.SetFloatingToggleEnabled, true) end
+                    setAntiHubFloatingToggleEnabled(true)
                 end
             end
         })
@@ -14307,9 +14412,7 @@ do
             Name = "Floating Toggle", Icon = "panel-left",
             Default = true,
             Callback = function(value)
-                if type(AntiHubNative.SetFloatingToggleEnabled) == "function" then
-                    pcall(AntiHubNative.SetFloatingToggleEnabled, value)
-                end
+                setAntiHubFloatingToggleEnabled(value)
             end
         })
     end
