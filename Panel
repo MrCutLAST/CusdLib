@@ -4785,15 +4785,16 @@ local function wrapSection(nativeSection)
         c=type(c)=="table" and c or {Name=tostring(c or "")}
         local name=titleOf(c,"Textbox")
         local current=tostring(c.Default or "")
+        local api={Text=current}
         local native=nativeSection:AddInput(name,{
             Text=name,Placeholder=c.Placeholder or c.PlaceholderText or "",
             Default=c.Default,Numeric=c.Numeric==true,
             Callback=function(v)
                 current=tostring(v or "")
+                api.Text=current
                 if type(c.Callback)=="function" then pcall(c.Callback,current) end
             end,
         })
-        local api={Text=current}
         function api:Get() return current end
         function api:SetValue(v)
             current=tostring(v or "");self.Text=current
