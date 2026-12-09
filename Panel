@@ -968,7 +968,7 @@ local T1UIColor = {
 	["Border Color"] = Color3.fromRGB(255, 61, 80),
 	["Click Effect Color"] = Color3.fromRGB(230, 230, 230),
 	["Setting Icon Color"] = Color3.fromRGB(230, 230, 230),
-	["Logo Image"] = "rbxassetid://5009915795",
+	["Logo Image"] = "",
 	["Search Icon Color"] = Color3.fromRGB(240, 240, 230),
 	["Search Icon Highlight Color"] = Color3.fromRGB(255, 61, 80),
 	["GUI Text Color"] = Color3.fromRGB(235, 235, 230),
@@ -1087,16 +1087,21 @@ btnHideFrame.AnchorPoint = Vector2.new(0, 1)
 btnHideFrame.Size = UDim2.new(0, 50, 0, 50)
 btnHideFrame.Position = UDim2.new(0, 0, 1, 0)
 btnHideFrame.Name = "dut dit"
-btnHideFrame.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+btnHideFrame.BackgroundColor3 = Color3.fromRGB(220, 35, 45)
 btnHideFrame.BackgroundTransparency = getgenv().UIToggled and 0 or .25
 
-local imgHide = Instance.new('ImageLabel', btnHide)
+local imgHide = Instance.new('TextLabel', btnHide)
 imgHide.AnchorPoint = Vector2.new(0, 0)
-imgHide.Image = getgenv().UIColor["Logo Image"]
 imgHide.BackgroundTransparency = 1
+imgHide.Font = Enum.Font.Gotham
+imgHide.Text = "A"
+imgHide.TextColor3 = Color3.fromRGB(255, 255, 255)
+imgHide.TextSize = 25
 imgHide.Size = UDim2.new(0, getgenv().UIToggled and (getgenv().T1 and 30 or 40) or (getgenv().T1 and 25 or 30), 0, getgenv().UIToggled and (getgenv().T1 and 30 or 40) or (getgenv().T1 and 25 or 30))
 imgHide.AnchorPoint = Vector2.new(.5, .5)
 imgHide.Position = UDim2.new(.5, 0, .5, 0)
+imgHide.TextXAlignment = Enum.TextXAlignment.Center
+imgHide.TextYAlignment = Enum.TextYAlignment.Center
 
 local UICornerBtnHide = Instance.new("UICorner")
 UICornerBtnHide.Parent = btnHideFrame
@@ -1117,6 +1122,12 @@ Library.ToggleUI = function()
 				b.Enabled = getgenv().UIToggled
 			end
 		end
+	end
+end
+
+Library.SetFloatingToggleEnabled = function(value)
+	if Library_Function.HideGui then
+		Library_Function.HideGui.Enabled = value == true
 	end
 end
 
@@ -1241,7 +1252,7 @@ local libCreateNoti = function(Setting)
 	local Noticontainer = Instance.new("Frame")
 	local UICorner = Instance.new("UICorner")
 	local Topnoti = Instance.new("Frame")
-	local Ruafimg = Instance.new("ImageLabel")
+	local Ruafimg = Instance.new("TextLabel")
 	local RuafimgCorner = Instance.new("UICorner")
 	local TextLabelNoti = Instance.new("TextLabel")
 	local CloseContainer = Instance.new("Frame")
@@ -1275,14 +1286,18 @@ local libCreateNoti = function(Setting)
 	Topnoti.Size = UDim2.new(1, 0, 0, 25)
 
 	Ruafimg.Name = "Ruafimg"
-	Ruafimg.Parent = Topnoti
-	Ruafimg.BackgroundColor3 = Color3.fromRGB(230, 230, 230)
-	Ruafimg.BackgroundTransparency = 1.000
-	Ruafimg.Position = UDim2.new(0, 5, 0, getgenv().T1 and 5 or 0)
-	Ruafimg.Size = UDim2.new(0, getgenv().T1 and 30 or 25, 0, getgenv().T1 and 15 or 25)
-	Ruafimg.Image = getgenv().UIColor["Logo Image"]
-
-	RuafimgCorner.CornerRadius = UDim.new(1, 0)
+Ruafimg.Parent = Topnoti
+Ruafimg.BackgroundColor3 = Color3.fromRGB(220, 35, 45)
+Ruafimg.BackgroundTransparency = 0
+Ruafimg.Position = UDim2.new(0, 5, 0, getgenv().T1 and 5 or 0)
+Ruafimg.Size = UDim2.new(0, getgenv().T1 and 30 or 25, 0, getgenv().T1 and 15 or 25)
+Ruafimg.Font = Enum.Font.Gotham
+Ruafimg.Text = "A"
+Ruafimg.TextSize = 17
+Ruafimg.TextColor3 = Color3.fromRGB(255, 255, 255)
+Ruafimg.TextXAlignment = Enum.TextXAlignment.Center
+Ruafimg.TextYAlignment = Enum.TextYAlignment.Center
+RuafimgCorner.CornerRadius = UDim.new(1, 0)
 	RuafimgCorner.Name = "RuafimgCorner"
 	RuafimgCorner.Parent = Ruafimg
 	
@@ -1411,7 +1426,7 @@ function Library:CreateWindow(Setting)
 	local maingui = Instance.new("ImageLabel")
 	local MainCorner = Instance.new("UICorner")
 	local TopMain = Instance.new("Frame")
-	local Ruafimg = Instance.new("ImageLabel")
+	local Ruafimg = Instance.new("TextLabel")
 	local TextLabelMain = Instance.new("TextLabel")
 	local PageControl = Instance.new("Frame")
 	local UICorner = Instance.new("UICorner")
@@ -1508,14 +1523,23 @@ function Library:CreateWindow(Setting)
 	TopStroke.Size = UDim2.new(1, 0, 0, 1)
 	
 	Ruafimg.Name = "Ruafimg"
-	Ruafimg.Parent = TopMain
-	Ruafimg.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
-	Ruafimg.BackgroundTransparency = 1.000
-	Ruafimg.Position = UDim2.new(0, 5, 0, 0)
-	Ruafimg.Size = UDim2.new(0, 25, 0, 25)
-	Ruafimg.Image = getgenv().UIColor["Logo Image"]
+Ruafimg.Parent = TopMain
+Ruafimg.BackgroundColor3 = Color3.fromRGB(220, 35, 45)
+Ruafimg.BackgroundTransparency = 0
+Ruafimg.BorderSizePixel = 0
+Ruafimg.Position = UDim2.new(0, 5, 0, 0)
+Ruafimg.Size = UDim2.new(0, 25, 0, 25)
+Ruafimg.Font = Enum.Font.Gotham
+Ruafimg.Text = "A"
+Ruafimg.TextSize = 17
+Ruafimg.TextColor3 = Color3.fromRGB(255, 255, 255)
+Ruafimg.TextXAlignment = Enum.TextXAlignment.Center
+Ruafimg.TextYAlignment = Enum.TextYAlignment.Center
+local MainLogoCorner = Instance.new("UICorner")
+MainLogoCorner.CornerRadius = UDim.new(0, 5)
+MainLogoCorner.Parent = Ruafimg
 
-	TextLabelMain.Name = "TextLabelMain"
+TextLabelMain.Name = "TextLabelMain"
 	TextLabelMain.Parent = TopMain
 	TextLabelMain.BackgroundColor3 = Color3.fromRGB(230, 230, 230)
 	TextLabelMain.BackgroundTransparency = 1.000
@@ -4889,7 +4913,7 @@ function KhfreshLib:CreateWindow(config)
     local nativeWindow=AntiHubNative:CreateWindow({
         Title=tostring(config.Title or "Anti Hub"),
         Desc=tostring(config.Subtitle or config.Desc or "Blox Fruits"),
-        Image=config.Image or "rbxassetid://5009915795",
+        
     })
     if not shown then
         shown=true
@@ -14267,7 +14291,7 @@ do
             Callback = function(value)
                 if value then
                     toggleKhfreshUI(false)
-                    if UiController.FloatingBtn then UiController.FloatingBtn.Enabled = false end
+                    if type(AntiHubNative.SetFloatingToggleEnabled) == "function" then pcall(AntiHubNative.SetFloatingToggleEnabled, false) end
                     KhfreshLib:Notify({
                         Title = "Stealth Mode",
                         Message = "Đã giấu UI! Nhấn RightAlt/RightControl/Insert để mở lại.",
@@ -14275,7 +14299,7 @@ do
                     })
                 else
                     toggleKhfreshUI(true)
-                    if UiController.FloatingBtn then UiController.FloatingBtn.Enabled = true end
+                    if type(AntiHubNative.SetFloatingToggleEnabled) == "function" then pcall(AntiHubNative.SetFloatingToggleEnabled, true) end
                 end
             end
         })
@@ -14283,8 +14307,8 @@ do
             Name = "Floating Toggle", Icon = "panel-left",
             Default = true,
             Callback = function(value)
-                if UiController.FloatingBtn then
-                    UiController.FloatingBtn.Enabled = value
+                if type(AntiHubNative.SetFloatingToggleEnabled) == "function" then
+                    pcall(AntiHubNative.SetFloatingToggleEnabled, value)
                 end
             end
         })
