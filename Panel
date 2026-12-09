@@ -13,7 +13,7 @@ local Player = Players.LocalPlayer
 
 local VERIFY_URL = "https://izoki.bytecraft.workers.dev/verify?key="
 -- Verification always includes the executor HWID when one is available.
-local GUI_NAME = "KhfreshKeySystem"
+local GUI_NAME = "AntiHubKeySystem"
 
 --// FREE SCHEDULE (UTC) — os.date("!*t").wday: 1=Sun … 7=Sat
 --// Only Monday (2) and Tuesday (3) are no-key. 6=Fri and 7=Sat are NOT free.
@@ -270,13 +270,11 @@ local LogoBGCorner = Instance.new("UICorner")
 LogoBGCorner.CornerRadius = UDim.new(0, 13)
 LogoBGCorner.Parent = LogoBG
 
-local Logo = Instance.new("TextLabel")
+local Logo = Instance.new("ImageLabel")
 Logo.Size = UDim2.fromScale(1, 1)
 Logo.BackgroundTransparency = 1
-Logo.Font = Enum.Font.GothamBlack
-Logo.Text = "K"
-Logo.TextSize = 25
-Logo.TextColor3 = Color3.fromRGB(255, 255, 255)
+Logo.Image = "rbxassetid://5009915795"
+Logo.ScaleType = Enum.ScaleType.Fit
 Logo.ZIndex = 7
 Logo.Parent = LogoBG
 
@@ -285,7 +283,7 @@ Title.Size = UDim2.new(1, -160, 0, 25)
 Title.Position = UDim2.fromOffset(72, 13)
 Title.BackgroundTransparency = 1
 Title.Font = Enum.Font.GothamBold
-Title.Text = "KHFRESH HUB"
+Title.Text = "ANTI HUB"
 Title.TextSize = 18
 Title.TextColor3 = Color3.fromRGB(250, 250, 252)
 Title.TextXAlignment = Enum.TextXAlignment.Left
@@ -297,7 +295,7 @@ Subtitle.Size = UDim2.new(1, -160, 0, 18)
 Subtitle.Position = UDim2.fromOffset(72, 38)
 Subtitle.BackgroundTransparency = 1
 Subtitle.Font = Enum.Font.Gotham
-Subtitle.Text = "IZOKI AUTH  •  KEY VERIFICATION"
+Subtitle.Text = "ANTI HUB  •  KEY VERIFICATION"
 Subtitle.TextSize = 10
 Subtitle.TextColor3 = Color3.fromRGB(124, 124, 136)
 Subtitle.TextXAlignment = Enum.TextXAlignment.Left
@@ -604,7 +602,7 @@ GetKey.MouseButton1Click:Connect(function()
     else
         Status.Text = "● Clipboard unavailable"
         Status.TextColor3 = Color3.fromRGB(255, 171, 90)
-        warn("[KHFRESH] Copy failed. Copy manually: " .. GET_KEY_URL)
+        warn("[ANTI HUB] Copy failed. Copy manually: " .. GET_KEY_URL)
     end
 end)
 
@@ -781,7 +779,7 @@ local function verifyKey()
     verified = true
     local saved = saveKey(key)
     if not saved then
-        warn("[KHFRESH] Key verified, but persistent file storage is unavailable in this executor.")
+        warn("[ANTI HUB] Key verified, but persistent file storage is unavailable in this executor.")
     end
     Status.Text = "● Key verified successfully"
     Status.TextColor3 = Color3.fromRGB(112, 220, 148)
@@ -927,13 +925,13 @@ end
 
 local __KH_HUB_SRC = [===============[
 print([[
- KHFRESH HUB — STATIC UI REWRITE
+ ANTI HUB — Blox Fruits Hub
  UI backend: self-written static library + full Lucide icons
 ]])
 
 local runtimeEnv = (getgenv and getgenv()) or _G
 runtimeEnv.KhfreshStage = function(_) end
-runtimeEnv.KhfreshReport = function(t, m) pcall(function() warn("[Khfresh Hub]", t, m) end) end
+runtimeEnv.KhfreshReport = function(t, m) pcall(function() warn("[Anti Hub]", t, m) end) end
 runtimeEnv.KhfreshNeedChild = function(parent, childName, timeout)
     if not parent then return nil end
     local child = parent:FindFirstChild(childName)
@@ -951,9 +949,9 @@ local function closeKhfreshLoadingScreen() end
 local __ANTI_HUB_UI_SOURCE = [====[
 -- Anti Hub UI fork | Banana UI with red/black theme fixes
 if getgenv().KhfreshAntiHubUI then 
-	if game.CoreGui:FindFirstChild("Khfresh Hub GUI") then
+	if game.CoreGui:FindFirstChild("Anti Hub GUI") then
 		for i, v in ipairs(game.CoreGui:GetChildren()) do
-			if string.find(v.Name,  "Khfresh Hub") then
+			if string.find(v.Name,  "Anti Hub") then
 				v:Destroy()
 			end
 		end
@@ -1050,7 +1048,7 @@ end
 
 Library_Function.Gui = Instance.new('ScreenGui')
 Library_Function.Gui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
-Library_Function.Gui.Name = 'Khfresh Hub GUI'
+Library_Function.Gui.Name = 'Anti Hub GUI'
 Library_Function.Gui.Enabled = false
 
 getgenv().ReadyForGuiLoaded = false
@@ -1066,11 +1064,11 @@ end)
 
 Library_Function.NotiGui = Instance.new('ScreenGui')
 Library_Function.NotiGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
-Library_Function.NotiGui.Name = 'Khfresh Hub Notification'
+Library_Function.NotiGui.Name = 'Anti Hub Notification'
 
 Library_Function.HideGui = Instance.new('ScreenGui')
 Library_Function.HideGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
-Library_Function.HideGui.Name = 'Khfresh Hub Btn'
+Library_Function.HideGui.Name = 'Anti Hub Btn'
 
 
 local btnHide = Instance.new('TextButton', Library_Function.HideGui) 
@@ -1109,9 +1107,9 @@ Library.ToggleUI = function()
 	TweenService:Create(btnHideFrame, TweenInfo.new(DisableAnimation and 0 or .25), {
 		BackgroundTransparency = getgenv().UIToggled and 0 or .25
 	}):Play()
-	if game.CoreGui:FindFirstChild("Khfresh Hub GUI") then
+	if game.CoreGui:FindFirstChild("Anti Hub GUI") then
 		for a, b in ipairs(game.CoreGui:GetChildren()) do
-			if b.Name == "Khfresh Hub GUI" then
+			if b.Name == "Anti Hub GUI" then
 				b.Enabled = getgenv().UIToggled
 			end
 		end
@@ -1119,9 +1117,9 @@ Library.ToggleUI = function()
 end
 
 Library.DestroyUI = function()
-	if game.CoreGui:FindFirstChild("Khfresh Hub GUI") then
+	if game.CoreGui:FindFirstChild("Anti Hub GUI") then
 		for i, v in ipairs(game.CoreGui:GetChildren()) do
-			if string.find(v.Name,  "Khfresh Hub") then
+			if string.find(v.Name,  "Anti Hub") then
 				v:Destroy()
 			end
 		end
@@ -4533,10 +4531,10 @@ end
 return Library
 
 ]====]
-local __antiHubChunk, __antiHubErr = loadstring(__ANTI_HUB_UI_SOURCE, "@KhfreshUI_AntiHub")
-if not __antiHubChunk then error("Khfresh Anti Hub UI compile failed: " .. tostring(__antiHubErr)) end
+local __antiHubChunk, __antiHubErr = loadstring(__ANTI_HUB_UI_SOURCE, "@AntiHubUI")
+if not __antiHubChunk then error("Anti Hub UI compile failed: " .. tostring(__antiHubErr)) end
 local AntiHubNative = __antiHubChunk()
-if type(AntiHubNative) ~= "table" then error("Khfresh Anti Hub UI did not return a library table") end
+if type(AntiHubNative) ~= "table" then error("Anti Hub UI library failed to initialize") end
 __ANTI_HUB_UI_SOURCE, __antiHubChunk = nil, nil
 
 local UIEnv = (type(getgenv) == "function" and getgenv()) or _G
@@ -4852,7 +4850,7 @@ local function wrapTab(nativePage)
         local name=titleOf(c,"Section")
         local ok,native=pcall(function() return nativePage:AddLeftGroupbox(name) end)
         if not ok or type(native)~="table" then
-            warn("[Khfresh] Anti Hub section creation failed: "..tostring(native))
+            warn("[Anti Hub] Section creation failed: "..tostring(native))
             return wrapSection({
                 AddToggle=function() return {} end,AddButton=function() end,
                 AddDropdown=function() return {} end,AddInput=function() return {} end,
@@ -4885,7 +4883,7 @@ local shown=false
 function KhfreshLib:CreateWindow(config)
     config=type(config)=="table" and config or {}
     local nativeWindow=AntiHubNative:CreateWindow({
-        Title=tostring(config.Title or "Khfresh Hub"),
+        Title=tostring(config.Title or "Anti Hub"),
         Desc=tostring(config.Subtitle or config.Desc or "Blox Fruits"),
         Image=config.Image or "rbxassetid://5009915795",
     })
@@ -4954,8 +4952,8 @@ end)
 local okWindow, windowOrErr = pcall(function()
     return KhfreshLib:CreateWindow({
         Name = "KhfreshUI",
-        Title = "Khfresh Hub",
-        Subtitle = "by Ngmankhoi x Khfresh",
+        Title = "Anti Hub",
+        Subtitle = "Anti Hub • Blox Fruits",
         Theme = "Bento",
         Size = UDim2.fromOffset(initialW, initialH),
         PerformanceProfile = "Auto",
@@ -4967,7 +4965,7 @@ if okWindow and type(windowOrErr) == "table" then
     Window = windowOrErr
 else
     warn("[Khfresh] CreateWindow failed: " .. tostring(windowOrErr))
-    local ok2, win2 = pcall(function() return KhfreshLib:CreateWindow({ Name = "Khfresh Hub" }) end)
+    local ok2, win2 = pcall(function() return KhfreshLib:CreateWindow({ Name = "Anti Hub" }) end)
     if ok2 and type(win2) == "table" then
         Window = win2
     else
@@ -7141,9 +7139,9 @@ setKhfreshLoadProgress(72, "Building Bento tabs...")
 if not Window then
     local winOk, winOrErr = pcall(function()
         return KhfreshLib:CreateWindow({
-            Title = "Khfresh Hub",
+            Title = "Anti Hub",
             Icon = "layout-dashboard",
-            Author = "by Ngmankhoi x Khfresh",
+            Author = "Anti Hub • Blox Fruits",
             Theme = "Bento",
             Size = UDim2.fromOffset(initialW, initialH),
             PerformanceProfile = "Auto",
@@ -7864,8 +7862,8 @@ else
 
     SessionTab:CreateSection({Title="Update log",Icon="history"})
     SessionTab:CreateHeader({
-        Title="Khfresh Hub",
-        Subtitle="Bento Grid UI • Overview • smoother navigation",
+        Title="Anti Hub",
+        Subtitle="Anti Hub • Blox Fruits",
         Icon="sparkles"
     })
     SessionTab:CreateHeader({
@@ -7898,8 +7896,8 @@ else
 
     SessionTab:CreateSection({Title="About",Icon="info"})
     SessionTab:CreateHeader({
-        Title="Khfresh Hub",
-        Subtitle="by Ngmankhoi x Khfresh",
+        Title="Anti Hub",
+        Subtitle="Anti Hub • Blox Fruits",
         Icon="badge-check"
     })
 end
@@ -14248,14 +14246,14 @@ do
                 KhfreshUserConfig.meta = KhfreshUserConfig.meta or {}
                 KhfreshUserConfig.meta.autoExecute = KhfreshState.autoExecuteOnHop
                 khSaveConfigNow()
-                KhfreshLib:Notify({Title="Auto Execute", Message=KhfreshState.autoExecuteOnHop and "Will re-run Khfresh Hub after server hop." or "Disabled.", Duration=2})
+                KhfreshLib:Notify({Title="Auto Execute", Message=KhfreshState.autoExecuteOnHop and "Will re-run Anti Hub after server hop." or "Disabled.", Duration=2})
             end
         })
         ConfigSection:CreateButton({Name="Test Auto Execute Queue",Callback=function()
             local ok,reason=khQueueAutoExecute()
             KhfreshLib:Notify({Title="Auto Execute",Message=ok and "Queue on teleport is ready." or tostring(reason),Duration=4})
         end})
-        ConfigSection:CreateLabel("Auto Execute uses the built-in Khfresh Hub loader URL. No URL input is required.")
+        ConfigSection:CreateLabel("Auto Execute uses the built-in Anti Hub loader URL. No URL input is required.")
 
         local UiSection = SettingsTab:CreateSection("Giao Diện & Giấu UI")
         UiSection:CreateButton({ Name = "Show / Hide UI", Icon = "panels-top-left", Callback = function() toggleKhfreshUI() end })
@@ -16523,7 +16521,7 @@ task.defer(function()
     runtimeEnv.AutoFarm = false
 
     KhfreshLib:Notify({
-        Title = "Khfresh Hub",
+        Title = "Anti Hub",
         Message = "Ready. Config save off. Toggle state reset.",
         Duration = 2
     })
@@ -16533,11 +16531,11 @@ end)
 function __KhfreshRunHub()
     local chunk, err = loadstring(__KH_HUB_SRC, "@KhfreshHub")
     if not chunk then
-        error("Khfresh Hub compile error: " .. tostring(err))
+        error("Anti Hub compile error: " .. tostring(err))
     end
     local ok, runErr = pcall(chunk)
     if not ok then
-        error("Khfresh Hub runtime error: " .. tostring(runErr))
+        error("Anti Hub runtime error: " .. tostring(runErr))
     end
 end
 
@@ -16568,7 +16566,7 @@ executeEmbeddedScript = function()
         Status.Text = "● Embedded script runtime error"
         Status.TextColor3 = Color3.fromRGB(255, 90, 90)
         Verify.Text = "RETRY VERIFY"
-        warn("[KHFRESH] Embedded script runtime error:", runErr)
+        warn("[ANTI HUB] Embedded script runtime error:", runErr)
         return false
     end
 
