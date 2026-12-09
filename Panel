@@ -261,7 +261,7 @@ Divider.Parent = Main
 local LogoBG = Instance.new("Frame")
 LogoBG.Size = UDim2.fromOffset(42, 42)
 LogoBG.Position = UDim2.fromOffset(18, 14)
-LogoBG.BackgroundColor3 = Color3.fromRGB(31, 31, 37)
+LogoBG.BackgroundColor3 = Color3.fromRGB(220, 35, 45)
 LogoBG.BorderSizePixel = 0
 LogoBG.ZIndex = 6
 LogoBG.Parent = Main
@@ -270,11 +270,15 @@ local LogoBGCorner = Instance.new("UICorner")
 LogoBGCorner.CornerRadius = UDim.new(0, 13)
 LogoBGCorner.Parent = LogoBG
 
-local Logo = Instance.new("ImageLabel")
+local Logo = Instance.new("TextLabel")
 Logo.Size = UDim2.fromScale(1, 1)
 Logo.BackgroundTransparency = 1
-Logo.Image = "rbxassetid://5009915795"
-Logo.ScaleType = Enum.ScaleType.Fit
+Logo.Font = Enum.Font.Gotham
+Logo.Text = "A"
+Logo.TextSize = 25
+Logo.TextColor3 = Color3.fromRGB(255, 255, 255)
+Logo.TextXAlignment = Enum.TextXAlignment.Center
+Logo.TextYAlignment = Enum.TextYAlignment.Center
 Logo.ZIndex = 7
 Logo.Parent = LogoBG
 
