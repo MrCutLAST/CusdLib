@@ -287,7 +287,7 @@ Title.Size = UDim2.new(1, -160, 0, 25)
 Title.Position = UDim2.fromOffset(72, 13)
 Title.BackgroundTransparency = 1
 Title.Font = Enum.Font.GothamBold
-Title.Text = "ANTI HUB"
+Title.Text = "HEAVYWEIGHT FISHING"
 Title.TextSize = 18
 Title.TextColor3 = Color3.fromRGB(250, 250, 252)
 Title.TextXAlignment = Enum.TextXAlignment.Left
@@ -299,7 +299,7 @@ Subtitle.Size = UDim2.new(1, -160, 0, 18)
 Subtitle.Position = UDim2.fromOffset(72, 38)
 Subtitle.BackgroundTransparency = 1
 Subtitle.Font = Enum.Font.Gotham
-Subtitle.Text = "ANTI HUB  •  KEY VERIFICATION"
+Subtitle.Text = "HWF  •  KEY VERIFICATION"
 Subtitle.TextSize = 10
 Subtitle.TextColor3 = Color3.fromRGB(124, 124, 136)
 Subtitle.TextXAlignment = Enum.TextXAlignment.Left
@@ -470,7 +470,7 @@ local Status = makeLabel(
 
 local Footer = makeLabel(
     Main,
-    "IZOKI AUTH  •  izoki.bytecraft.workers.dev",
+    "HEAVYWEIGHT FISHING  •  HWF ACCESS",
     UDim2.fromOffset(20, 0),
     UDim2.new(1, -40, 0, 18),
     Enum.Font.Gotham,
@@ -929,7 +929,7 @@ end
 
 local __KH_HUB_SRC = [===============[
 print([[
- ANTI HUB — Blox Fruits Hub
+ HEAVYWEIGHT FISHING — HWF
  UI backend: self-written static library + full Lucide icons
 ]])
 
@@ -1305,7 +1305,7 @@ RuafimgCorner.CornerRadius = UDim.new(1, 0)
 	local colorG = tostring(Library_Function.Getcolor(getgenv().UIColor['Title Text Color'])[2])
 	local colorB = tostring(Library_Function.Getcolor(getgenv().UIColor['Title Text Color'])[3])
 	local color = colorR .. ',' .. colorG .. ',' .. colorB
-    TextLabelNoti.Text = "<font color=\"rgb(" .. tostring(color or "255,206,27") .. ")\">" .. tostring("Blox Fruits") .. "</font> " .. tostring(getgenv().TitleNameNoti or "")
+    TextLabelNoti.Text = "<font color=\"rgb(" .. tostring(color or "255,206,27") .. ")\">" .. tostring("Heavyweight Fishing") .. "</font> " .. tostring(getgenv().TitleNameNoti or "")
     
 	TextLabelNoti.Name = "TextLabelNoti"
 	TextLabelNoti.Parent = Topnoti
@@ -1412,7 +1412,7 @@ function Library:Notify(Setting, bypass)
 end
 
 function Library:CreateWindow(Setting)
-    local TitleNameMain = Setting.Title or "Blox Fruits"
+    local TitleNameMain = Setting.Title or "Heavyweight Fishing"
     getgenv().MainDesc = Setting.Desc or Setting.Subtitle or ""
     
     if Setting.Image then
@@ -1543,8 +1543,8 @@ TextLabelMain.Name = "TextLabelMain"
 	TextLabelMain.Parent = TopMain
 	TextLabelMain.BackgroundColor3 = Color3.fromRGB(230, 230, 230)
 	TextLabelMain.BackgroundTransparency = 1.000
-	TextLabelMain.Position = UDim2.new(0, 220, 0, 0)
-	TextLabelMain.Size = UDim2.new(1, -35, 1, 0)
+	TextLabelMain.Position = UDim2.new(0, 38, 0, 0)
+	TextLabelMain.Size = UDim2.new(1, -48, 1, 0)
 	TextLabelMain.Font = Enum.Font.GothamBold
 	TextLabelMain.RichText = true
 	TextLabelMain.TextSize = 16.000
@@ -1556,7 +1556,7 @@ TextLabelMain.Name = "TextLabelMain"
 	local colorG = tostring(Library_Function.Getcolor(getgenv().UIColor['Title Text Color'])[2])
 	local colorB = tostring(Library_Function.Getcolor(getgenv().UIColor['Title Text Color'])[3])
 	local color = colorR .. ',' .. colorG .. ',' .. colorB
-    TextLabelMain.Text = "<font color=\"rgb(" .. tostring(color or "255,206,27") .. ")\">" .. tostring(TitleNameMain or "Blox Fruits") .. "</font> " .. tostring(getgenv().MainDesc or "")
+    TextLabelMain.Text = "<font color=\"rgb(" .. tostring(color or "255,206,27") .. ")\">" .. tostring(TitleNameMain or "Heavyweight Fishing") .. "</font> " .. tostring(getgenv().MainDesc or "")
 
 	PageControl.Name = "Background1"
 	PageControl.Parent = Concacmain
@@ -5016,8 +5016,8 @@ local shown=false
 function KhfreshLib:CreateWindow(config)
     config=type(config)=="table" and config or {}
     local nativeWindow=AntiHubNative:CreateWindow({
-        Title=tostring(config.Title or "Anti Hub"),
-        Desc=tostring(config.Subtitle or config.Desc or "Blox Fruits"),
+        Title=tostring(config.Title or "Heavyweight Fishing"),
+        Desc=tostring(config.Subtitle or config.Desc or "HWF • Fishing Hub"),
         
     })
     if not shown then
@@ -5085,8 +5085,8 @@ end)
 local okWindow, windowOrErr = pcall(function()
     return KhfreshLib:CreateWindow({
         Name = "KhfreshUI",
-        Title = "Anti Hub",
-        Subtitle = "Anti Hub • Blox Fruits",
+        Title = "Heavyweight Fishing",
+        Subtitle = "HWF • Fishing Hub",
         Theme = "Bento",
         Size = UDim2.fromOffset(initialW, initialH),
         PerformanceProfile = "Auto",
@@ -5098,7 +5098,7 @@ if okWindow and type(windowOrErr) == "table" then
     Window = windowOrErr
 else
     warn("[Khfresh] CreateWindow failed: " .. tostring(windowOrErr))
-    local ok2, win2 = pcall(function() return KhfreshLib:CreateWindow({ Name = "Anti Hub" }) end)
+    local ok2, win2 = pcall(function() return KhfreshLib:CreateWindow({ Name = "Heavyweight Fishing" }) end)
     if ok2 and type(win2) == "table" then
         Window = win2
     else
@@ -7272,9 +7272,9 @@ setKhfreshLoadProgress(72, "Building Bento tabs...")
 if not Window then
     local winOk, winOrErr = pcall(function()
         return KhfreshLib:CreateWindow({
-            Title = "Anti Hub",
+            Title = "Heavyweight Fishing",
             Icon = "layout-dashboard",
-            Author = "Anti Hub • Blox Fruits",
+            Author = "HWF • Heavyweight Fishing",
             Theme = "Bento",
             Size = UDim2.fromOffset(initialW, initialH),
             PerformanceProfile = "Auto",
@@ -7995,8 +7995,8 @@ else
 
     SessionTab:CreateSection({Title="Update log",Icon="history"})
     SessionTab:CreateHeader({
-        Title="Anti Hub",
-        Subtitle="Anti Hub • Blox Fruits",
+        Title="Heavyweight Fishing",
+        Subtitle="HWF • Fishing Hub",
         Icon="sparkles"
     })
     SessionTab:CreateHeader({
@@ -8029,8 +8029,8 @@ else
 
     SessionTab:CreateSection({Title="About",Icon="info"})
     SessionTab:CreateHeader({
-        Title="Anti Hub",
-        Subtitle="Anti Hub • Blox Fruits",
+        Title="Heavyweight Fishing",
+        Subtitle="HWF • Fishing Hub",
         Icon="badge-check"
     })
 end
@@ -16652,7 +16652,7 @@ task.defer(function()
     runtimeEnv.AutoFarm = false
 
     KhfreshLib:Notify({
-        Title = "Anti Hub",
+        Title = "Heavyweight Fishing",
         Message = "Ready. Config save off. Toggle state reset.",
         Duration = 2
     })
