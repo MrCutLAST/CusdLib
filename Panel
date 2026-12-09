@@ -261,7 +261,7 @@ Divider.Parent = Main
 local LogoBG = Instance.new("Frame")
 LogoBG.Size = UDim2.fromOffset(42, 42)
 LogoBG.Position = UDim2.fromOffset(18, 14)
-LogoBG.BackgroundColor3 = Color3.fromRGB(31, 31, 37)
+LogoBG.BackgroundColor3 = Color3.fromRGB(220, 35, 45)
 LogoBG.BorderSizePixel = 0
 LogoBG.ZIndex = 6
 LogoBG.Parent = Main
@@ -273,8 +273,8 @@ LogoBGCorner.Parent = LogoBG
 local Logo = Instance.new("TextLabel")
 Logo.Size = UDim2.fromScale(1, 1)
 Logo.BackgroundTransparency = 1
-Logo.Font = Enum.Font.GothamBlack
-Logo.Text = "K"
+Logo.Font = Enum.Font.Gotham
+Logo.Text = "A"
 Logo.TextSize = 25
 Logo.TextColor3 = Color3.fromRGB(255, 255, 255)
 Logo.ZIndex = 7
@@ -285,7 +285,7 @@ Title.Size = UDim2.new(1, -160, 0, 25)
 Title.Position = UDim2.fromOffset(72, 13)
 Title.BackgroundTransparency = 1
 Title.Font = Enum.Font.GothamBold
-Title.Text = "KHFRESH HUB"
+Title.Text = "ANTI HUB"
 Title.TextSize = 18
 Title.TextColor3 = Color3.fromRGB(250, 250, 252)
 Title.TextXAlignment = Enum.TextXAlignment.Left
@@ -297,7 +297,7 @@ Subtitle.Size = UDim2.new(1, -160, 0, 18)
 Subtitle.Position = UDim2.fromOffset(72, 38)
 Subtitle.BackgroundTransparency = 1
 Subtitle.Font = Enum.Font.Gotham
-Subtitle.Text = "IZOKI AUTH  •  KEY VERIFICATION"
+Subtitle.Text = "KEY VERIFICATION"
 Subtitle.TextSize = 10
 Subtitle.TextColor3 = Color3.fromRGB(124, 124, 136)
 Subtitle.TextXAlignment = Enum.TextXAlignment.Left
@@ -468,7 +468,7 @@ local Status = makeLabel(
 
 local Footer = makeLabel(
     Main,
-    "IZOKI AUTH  •  izoki.bytecraft.workers.dev",
+    "ANTI HUB  •  SECURE ACCESS",
     UDim2.fromOffset(20, 0),
     UDim2.new(1, -40, 0, 18),
     Enum.Font.Gotham,
